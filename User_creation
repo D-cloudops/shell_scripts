@@ -1,0 +1,19 @@
+#!/bin/bash
+
+#taking username as input 
+read -p " enter the username: " USER_NAME
+
+#taking the user real name
+read -p " enter the comments for user" COMMENT
+
+#taking the first password to set
+read -p "Enter the password" PASSWD
+
+#creating user 
+useradd -c "${COMMENT}" ${USER_NAME}
+
+#setting password 
+echo ${PASSWD} | passwd --stdin ${USER_NAME}
+
+#Forcing to reset password in next login
+passwd -e ${USER_NAME}
