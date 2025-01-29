@@ -12,8 +12,24 @@ read -p "Enter the password" PASSWD
 #creating user 
 useradd -c "${COMMENT}" ${USER_NAME}
 
+if [[$[?] -eq 0]]
+echo "user created, now setting password"
 #setting password 
 echo ${PASSWD} | passwd --stdin ${USER_NAME}
+  if [[$[?] -eq 0]]
+  echo "Password successfully set"
+  else
+  echo "password not set"
+  exit 1
+  fi
+else
+echo "User not created"
+exit 1
+fi
 
 #Forcing to reset password in next login
 passwd -e ${USER_NAME}
+
+echo "Username of the user is ${USERNAME}"
+echo "Password for the user is ${PASSWD}"
+echo "User created in machine ${hostname}"
