@@ -12,11 +12,13 @@ read -p "Enter the password" PASSWD
 #creating user 
 useradd -c "${COMMENT}" ${USER_NAME}
 
-if [[$[?] -eq 0]]
+if [[${?} -eq 0]]
+then
 echo "user created, now setting password"
 #setting password 
 echo ${PASSWD} | passwd --stdin ${USER_NAME}
-  if [[$[?] -eq 0]]
+  if [[${?} -eq 0]]
+  then
   echo "Password successfully set"
   else
   echo "password not set"
