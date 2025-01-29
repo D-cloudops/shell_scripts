@@ -1,5 +1,7 @@
 #!/bin/bash
 
+if [[${UID} -eq 0]]
+then
 #taking username as input 
 read -p " enter the username: " USER_NAME
 
@@ -12,20 +14,24 @@ read -p "Enter the password" PASSWD
 #creating user 
 useradd -c "${COMMENT}" ${USER_NAME}
 
-if [[${?} -eq 0]]
-then
-echo "user created, now setting password"
-#setting password 
-echo ${PASSWD} | passwd --stdin ${USER_NAME}
   if [[${?} -eq 0]]
   then
-  echo "Password successfully set"
+  echo "user created, now setting password"
+  #setting password 
+  echo ${PASSWD} | passwd --stdin ${USER_NAME}
+    if [[${?} -eq 0]]
+    then
+    echo "Password successfully set"
+    else
+    echo "password not set"
+    exit 1
+    fi
   else
-  echo "password not set"
+  echo "User not created"
   exit 1
   fi
 else
-echo "User not created"
+echo " Please run as sudo user"
 exit 1
 fi
 
