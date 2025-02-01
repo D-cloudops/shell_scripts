@@ -1,0 +1,105 @@
+#Deleting Users with different parameters
+
+#checking if script run by super user
+if [[ ${UID} -ne 0]]
+then 
+  echo "Please run as super user"
+  exit 1
+fi
+
+ARCHIEVE_DIR='/archieve'
+
+#function to explain usage to team
+ usage () {
+ echo "Pass -d to Deletes accounts instead of disabling them ."
+ echo "-r Removes the home directory associated with the account(s)"
+ echo "-a Creates an archive of the home directory associated with the accounts(s)"
+ exit 1
+  }
+
+  #Parsing the input 
+  while getops dra ACT 
+  do 
+    case $ACT in
+        d ) DELETE='TRUE';;
+        r ) REMOVE_DIR='-r';;
+        a ) Archieve='TRUE';;
+        * ) usage ;;
+    esac
+  done
+
+#removing the options and only arguments 
+shift  "$(( OPTIND -1 ))"
+
+#checking if argument passed
+if [[ ${#} -lt 1 ]]
+then 
+  usage
+fi
+
+for USERNAME in ${@}
+  do
+    echo "Proccessing user $USERNAME"
+
+  # making sure only normal user deleted
+    USER_ID=$(id -u ${USERNAME})
+    if [[ ${USER_Id} -lt 1000 ]]
+      then
+      echo " only we can delete normal user"
+      exit 1
+    fi
+
+#Archieving Directory   
+      if [[ ${AECHIEVE} = 'TRUE' ]]
+      then
+          if [[ ! -d ${ARCHIEVE_DIR} ]]
+            then
+              echo "creating archieve directory"
+              mkdir -p ${ARCHIEVE_DIR}
+              if [[ "${?}" -ne 0 ]]
+                then
+                  echo "The archieve directory is nor created"
+                  exit 1
+                fi
+            fi
+        #Archieve the user home's directory 
+        HOME_DIR="/home/$USERNAME"
+        ARCHIEVE_FILE="$ARCHIEVE_DIR"/${USERNAME}.gz
+        if [[ -d ${HOME_DIR} ]]
+          then
+            tar -zcf ${ARCHIEVE_DIR} ${HOME_DIR}  &> /dev/null
+            if [[ "${?}" -ne 0 ]]
+              then
+                echo "could not create archieve dir"
+                exit 1
+            fi
+          else
+            echo " ${HOME_DIR} doesnot exist"
+            exit 1
+          fi          
+        fi
+
+      #deleting_user
+        if [[ ${DELETE} ='TRUE' ]]
+          then
+            userdel #{REMOVE_DIR} ${USERNAME}
+             if [[ ${?} -ne 0 ]]
+                then 
+                  echo "the user ${USERNAME} is not deleted"
+                  exit 1
+              fi
+          else
+            chage -E 0 ${USERNAME}
+            if [[ ${?} -ne 0 ]]
+              then
+              echo " User is disabled "
+              exit 1
+            fi
+        fi
+    done
+
+      
+          
+          
+
+
