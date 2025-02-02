@@ -1,0 +1,33 @@
+# displays the number of failed login attempts by IP address and location
+
+#check if file provided as argument
+if [[ ${#} -eq 0 ]]
+then 
+  echo " Kindly pass the log file as the argument "
+  exit 1
+else
+
+#checking if log file present
+ if [[ ! -e ${1} ]]
+  then 
+    echo " File ${1} does not exist 
+    exit 1 
+  fi
+  echo "COUNT,IP,LOCATION"
+  #logging through failed attempts 
+  grep Failed ${1} | awk '{print $(NF -3)}' | uniq -c | sort -nr | while read COUNT IP
+  do 
+    #checking of failed attempt greater than 10 
+      if [[ ${COUNT} -gt 10 ]]
+        then   
+          #querying location of the IP.
+          LOCATION=$(geoiplookup ${IP} | awk '{print $NF}')
+          echo "${COUNT} ${IP} ${LOCATION}" 
+      fi
+  done
+
+     
+
+
+
+  
