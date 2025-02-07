@@ -1,0 +1,19 @@
+#problem statement - Create new directory if not exists /root/Users_Login_Data/ from within the script.
+#Capture the current logged in users data [ Username , Login Date and Time , IP Address of User Machine ] only in a file under the /root/Users_Login_Data/ directory.
+
+
+
+#!/bin/bash
+#checking directory
+if [[ ! -d /root/Users_Login_Data ]]
+then  
+  echo "creating directory" 
+  mkdir /root/Users_Login_Data
+fi
+#printing date 
+  DATE=date +'%m-%d-%Y-%H-%M'
+  who | awk '{print $1,$3,$4,$5}' > /root/Users_Login_Data/users_$DATE.txt
+
+
+
+
