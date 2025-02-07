@@ -1,0 +1,19 @@
+#Install_search_remove package 
+
+#!/bin/bash
+
+read -p "Enter the operation to do" Operation
+read -p "Enter the package" Package
+
+case ${Operation} in
+search)
+  yum search ${Package}
+;;
+install)
+ yum install ${Package} -y
+;;
+remove)
+  yum remove ${Package} -y
+;;
+*)
+  echo "Operation not matched"
