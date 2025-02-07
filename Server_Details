@@ -1,0 +1,20 @@
+#!/bin/bash
+
+
+date=$(date +'%d-%h-%s')
+echo " IP of machine is: " $(hostname -i) >> /root/$date.txt
+
+echo "Uptime is " $(uptime) >> /root/$date.txt
+
+echo "login time is: "   >> /root/$date.txt
+who |( awk '{print $4}') >> /root/$date.txt
+
+
+echo "-------------Disk usage ------------"  >> /root/$date.txt
+df -h | sort -n -r >> /root/$date.txt
+
+
+
+echo "----------------Free Memmory----------"  >> /root/$date.txt
+
+free -m >> /root/$date.txt
