@@ -9,6 +9,8 @@ read -p " enter the comments for user" COMMENT
 #taking the first password to set
 read -p "Enter the password" PASSWD
 
+
+
 #creating user 
 useradd -c "${COMMENT}" ${USER_NAME}
 

@@ -14,3 +14,4 @@ if [[ -f ${source_file} ]]
     else
         echo "log file not present"
 fi
+

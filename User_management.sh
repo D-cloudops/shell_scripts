@@ -10,6 +10,8 @@ echo "press 3 to show user's home and shell"
 echo "press 4 if needed to add to a sudo group"
 echo "press 5 to delete a user"
 
+
+
 create_user(){
     #read -p "enter username" user_name
     read -p "enter the Description of user" comments

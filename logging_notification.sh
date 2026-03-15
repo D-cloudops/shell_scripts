@@ -13,6 +13,8 @@ do
 done
 
 
+
+
 notified_DL="dk04dec@gmail.com, danish04khan12@gmail.com"
 
 if [[ -s /tmp/error_log ]]
